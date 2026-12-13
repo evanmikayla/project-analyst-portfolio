@@ -38,13 +38,14 @@
       <div class="highlights">
         <div><span class="figure">800K+</span><span class="caption">calls analyzed</span></div>
         <div><span class="figure">Up to $10M</span><span class="caption">estimated savings from removing the bottleneck</span></div>
-        <div><span class="figure">40+</span><span class="caption">senior leaders at the final presentation</span></div>
+        <div><span class="figure">~100K</span><span class="caption">repeat calls from one call type</span></div>
       </div>
 
       <section class="row">
         <h2>Define</h2>
         <div>
           <p><strong>Question:</strong> how can we decrease call time in our underwriting contact centers?</p>
+          <p>The calls came from underwriting operations staff. Contact-center employees answered them, and anything they couldn't resolve was relayed to an underwriter by ticket.</p>
           <p>The business also wanted to know where workflow-tracking AI could be applied for the biggest effect, so the analysis needed to point to a specific, high-volume bottleneck.</p>
         </div>
       </section>
@@ -54,6 +55,11 @@
         <div>
           <p>I worked with more than 800,000 call records in Excel and Power BI, looking at call volume, call type and call length by contact center and line of business.</p>
           <p><strong>Catching a data error.</strong> The first export showed business lines as the largest source of calls, even though business lines make up only about 15% of the business. That didn't add up, so I traced it back and found the dashboard export applied filtering that favored business lines. I reformatted the dashboard to export all the data before any filtering, and the corrected numbers changed the picture.</p>
+          <p><strong>Watching the work.</strong> To understand what was behind the numbers, I spent about 20 hours a week, from May through August, observing contact-center employees as they handled calls. That let me map a typical policy-information-validation call step by step:</p>
+          <figure class="chart">
+            <a href="images/contact-center/sf-process-current.svg?v=1" target="_blank" rel="noopener"><img src="images/contact-center/sf-process-current.svg?v=1" alt="Process map of a policy-info-validation call. The employee sets status to Available, answers a call from underwriting operations, searches System 1 for general info and the billing account, checks billing in System 2, and looks up the policy in System 3. If the question can be answered, they answer it and log the call, then loop to the next call. If not, they message an underwriter on Teams, which makes calls run 10 to 20 minutes, or create a ticket that can take up to 10 business days, and the caller often phones back while waiting, creating a repeat call." width="720" height="776" loading="lazy"></a>
+            <figcaption>The current process. Every call meant searching three systems, and unanswered questions turned into tickets that could take up to 10 business days. Select the map to open it full size.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -62,13 +68,19 @@
         <div>
           <ul class="plain-list">
             <li><strong>Personal lines had the highest call volume</strong> once the data was corrected, at about 85% of contacts.</li>
-            <li><strong>Specific call types repeated.</strong> In personal lines, calls about <strong>policy information validation</strong> were the single largest group: about 200,000 of the 800,000 calls. About a quarter of personal-lines calls were repeats.</li>
-            <li><strong>Root cause:</strong> validating policy information required staff to keep multiple tabs and systems open at once, which slowed calls and led to repeat contacts.</li>
+            <li><strong>One call type stood out.</strong> Personal-lines calls about <strong>policy information validation</strong> were the single largest reason: about 200,000 of all 800,000 calls.</li>
+            <li><strong>Half of them came back.</strong> About half of those validation calls, roughly 100,000, led to a repeat call.</li>
+            <li><strong>Root cause, slow lookups:</strong> answering meant searching three separate systems, and searching policy information and messaging underwriters were the slowest steps. Calls that needed an underwriter on Teams ran 10–20 minutes.</li>
+            <li><strong>Root cause, repeat calls:</strong> when a question, such as why a premium was a certain amount, couldn't be answered on the call, it became a ticket to an underwriter that could take up to 10 business days, so callers phoned back in the meantime.</li>
           </ul>
-          <p>An average call lasted about two minutes, but around 10% ran as long as ten, so removing repeat validation calls frees up meaningful time at this volume.</p>
+          <p>An average call lasted about two minutes, but around 10% ran much longer, so removing slow lookups and repeat validation calls frees up meaningful time at this volume.</p>
           <figure class="chart">
             <img src="images/contact-center/sf-call-reasons.svg?v=3" alt="Pareto chart of personal-lines call reasons as a share of all 800,000 calls: policy info validation 25% (highlighted), then illustrative stand-in reasons from 15% down to 3%, with a cumulative line reaching 85%." width="720" height="400" loading="lazy">
             <figcaption>A Pareto chart: policy information validation in personal lines was a quarter of all calls on its own, far ahead of any other reason, which made it the clearest target.</figcaption>
+          </figure>
+          <figure class="chart">
+            <img src="images/contact-center/sf-validation-repeats.svg?v=1" alt="Bar split into two halves: about 100,000 policy-info-validation calls answered on the call and about 100,000 that led to a repeat call." width="720" height="200" loading="lazy">
+            <figcaption>About half of the validation calls led to a repeat call.</figcaption>
           </figure>
         </div>
       </section>
@@ -76,7 +88,12 @@
       <section class="row">
         <h2>Improve</h2>
         <div>
-          <p>I recommended applying process-tracking AI to personal lines policy-validation calls, to identify which systems were creating the bottleneck. Reducing processing time on these calls, or removing the need for repeat calls, would save call minutes at scale.</p>
+          <p>I recommended applying process-tracking AI to personal-lines policy-validation calls, to pinpoint which systems were creating the bottleneck and where the slowest steps could be sped up. One example we proposed was an <strong>automated policy summary</strong> that pulls general, billing and policy information into one view, so employees aren't searching three systems on every call.</p>
+          <figure class="chart">
+            <a href="images/contact-center/sf-process-proposed.svg?v=1" target="_blank" rel="noopener"><img src="images/contact-center/sf-process-proposed.svg?v=1" alt="Proposed process map: after answering the call, the employee sees an automated policy summary with general info, billing and policy details in one view instead of three systems, then answers and logs the call, escalating to an underwriter only when needed." width="720" height="700" loading="lazy"></a>
+            <figcaption>The proposed process. Faster access to information should mean more questions answered on the first call, and fewer tickets and repeat calls. Select the map to open it full size.</figcaption>
+          </figure>
+          <p>Reducing processing time on these calls, or removing the need for repeat calls, would save call minutes at scale.</p>
           <p>Using salary data, call-length data and cost per call, I estimated the potential savings at <strong>up to $10 million</strong>.</p>
         </div>
       </section>
@@ -94,7 +111,7 @@
         <div>
           <ul class="plain-list">
             <li><strong>Sanity-check the data against what you know.</strong> A line of business that's 15% of the book shouldn't drive most of the calls; that mismatch exposed the export error.</li>
-            <li><strong>Follow repeats to the root cause.</strong> Repeat calls pointed to a workflow problem (too many systems open at once), not a staffing problem.</li>
+            <li><strong>Go and watch the work.</strong> Observing calls showed why the numbers looked the way they did: three systems per call and slow underwriter tickets, a workflow problem rather than a staffing problem.</li>
             <li><strong>Put a dollar figure on it.</strong> Translating minutes saved into cost made the recommendation easy for leadership to act on.</li>
           </ul>
         </div>
