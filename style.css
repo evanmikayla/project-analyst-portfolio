@@ -102,6 +102,7 @@ h3 { font-size: 1.02rem; font-weight: 600; margin: 0; color: var(--text); }
 .plain-list li { margin-bottom: 10px; }
 .plain-list li:last-child { margin-bottom: 0; }
 .plain-list li::marker { color: var(--accent); }
+.plain-list + p { margin-top: 12px; }
 .data { border-collapse: collapse; margin: 6px 0 20px; font-size: .92rem; min-width: 220px; font-variant-numeric: tabular-nums; }
 .data caption { text-align: left; font-size: .85rem; color: var(--muted); padding-bottom: 6px; }
 .data th, .data td { text-align: left; padding: 5px 18px 5px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }

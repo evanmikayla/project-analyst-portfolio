@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Automating Underwriting Workload Tracking | Evan Pearlman</title>
+  <meta name="description" content="A DMAIC case study: an Excel VBA tool that cut weekly task-tracking time from about nine hours to one or two.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Case studies</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Case study · Excel · VBA</p>
+        <h1>Automating Underwriting Workload Tracking</h1>
+        <p class="lead">Marking tasks complete in a very large shared tracking spreadsheet was taking up to nine hours of my week. A small VBA tool brought that down to one or two.</p>
+        <p class="muted">Old Republic BITCO Insurance Companies · 2026 · <a href="projects.html">← All case studies</a></p>
+      </section>
+
+      <div class="highlights">
+        <div><span class="figure">~9 hrs</span><span class="caption">a week spent updating and validating the tracker before</span></div>
+        <div><span class="figure">1–2 hrs</span><span class="caption">a week after the tool</span></div>
+        <div><span class="figure">~80–90%</span><span class="caption">less time on routine tracking</span></div>
+      </div>
+
+      <section class="row">
+        <h2>Define</h2>
+        <div>
+          <p>As an underwriting operations associate I process endorsements, policy issuances and other transactions for commercial accounts. Every task is logged in a shared Excel tracker that records whether it is open or complete.</p>
+          <p>To close out a task, I had to filter the tracker by customer name or due date, wait for the filter to run, find the right row and update it by hand. The spreadsheet is very large, so each lookup was slow, and I repeated it many times a day.</p>
+          <p><strong>Goal:</strong> cut the time spent on tracking so more of the day goes to the processing work itself.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Measure</h2>
+        <div>
+          <p>From my own working weeks: marking tasks complete took about an hour on most days, and validating the tracker took more time on top of that, adding up to <strong>about nine hours a week</strong>.</p>
+          <p>With the tool, the same work takes <strong>one to two hours a week</strong>.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Analyze</h2>
+        <div>
+          <p>The time wasn't going into decisions. It was going into finding the right row. The root cause was <strong>manual filtering on a very large spreadsheet</strong>: every update needed a new filter, a wait while Excel recalculated, and a visual search for the record.</p>
+          <p>Because the same steps repeated for every task, the problem was a good fit for automation rather than a change to the tracker itself.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Improve</h2>
+        <div>
+          <p>I built a VBA extension for my own copy of the tracker. I type a customer name and click <em>Complete</em>, and the macro finds the matching task and marks it done without me filtering, waiting or searching.</p>
+          <p>I then paste the updates into the shared tracker, so the team's records stay current and nothing about the shared file changes.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Control</h2>
+        <div>
+          <p>The tool is used by me only. The shared tracker is too large to carry the macro reliably, and the company is rolling out new systems, so the team preferred that I keep it as a personal tool rather than change the shared process mid-rollout.</p>
+          <p>Keeping my working copy separate means the shared tracker stays the single source of truth, and the tool can be retired or adapted once the new systems are in place.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Takeaways</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Small fixes add up.</strong> Saving minutes on a step repeated many times a day freed up around seven hours a week.</li>
+            <li><strong>Find the real bottleneck.</strong> The slow part wasn't the processing work; it was the lookup around it.</li>
+            <li><strong>Fit the fix to the moment.</strong> During a systems rollout, a personal tool that leaves the shared process untouched was the lower-risk choice.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="projects.html">Case studies</a> · <a href="index.html">Home</a></footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

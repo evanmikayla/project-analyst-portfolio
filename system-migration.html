@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Improving Data Quality in a System Migration | Evan Pearlman</title>
+  <meta name="description" content="A DMAIC case study: validating 1,500+ records during an insurance agency's policy management system migration, plus an automated CRM outreach workflow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Case studies</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Case study · Data validation · CRM automation</p>
+        <h1>Improving Data Quality in a System Migration</h1>
+        <p class="lead">An insurance agency moved its book of business to a new policy management system. I validated the migrated records against the old system and billing data, and separately built an automated customer outreach workflow in the agency's CRM.</p>
+        <p class="muted">Farmers Insurance – Ruhlow Agency · 2026 · <a href="projects.html">← All case studies</a></p>
+      </section>
+
+      <div class="highlights">
+        <div><span class="figure">1,500+</span><span class="caption">customer, policy and financial records validated</span></div>
+        <div><span class="figure">50+</span><span class="caption">discrepancies resolved each week</span></div>
+        <div><span class="figure">2</span><span class="caption">independent sources every record was checked against</span></div>
+      </div>
+
+      <section class="row">
+        <h2>Define</h2>
+        <div>
+          <p>The agency was migrating customer, policy and financial records from one policy management system to another. Any record that came across wrong would mean incorrect policy details or pricing for a customer.</p>
+          <p><strong>Goal:</strong> make sure every migrated record matched the agency's existing data before the team relied on the new system.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Measure</h2>
+        <div>
+          <p>I compared migrated records against two sources: the <strong>old system's data</strong> and <strong>customer billing data</strong>. Across 1,500+ records, I found and resolved more than 50 discrepancies a week.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Analyze</h2>
+        <div>
+          <p>Most discrepancies fell into two groups:</p>
+          <ul class="plain-list">
+            <li><strong>Wrong carrier tags.</strong> The agency also places policies with other insurance carriers, and those policies often came across with the wrong tags.</li>
+            <li><strong>Pricing mismatches.</strong> Premium amounts in the new system frequently didn't match the old system or what customers were actually billed.</li>
+          </ul>
+          <p>Because the errors clustered in these two areas, I could target checks there first instead of reviewing every field equally.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Improve</h2>
+        <div>
+          <p>I corrected each discrepancy in the new system using the old system and billing records as the reference, prioritizing carrier tags and pricing where errors were most common.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Control</h2>
+        <div>
+          <p>Each correction was confirmed against both reference sources, so a record was only treated as clean when the new system, the old system and billing all agreed.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Related project: automated outreach</h2>
+        <div>
+          <p>Separately from the migration, I found that customer follow-up relied on manual data entry. I built an automated outreach workflow in the agency's CRM:</p>
+          <ul class="plain-list">
+            <li><strong>Scheduled sends</strong> with set send and follow-up dates, skipping weekends and holidays.</li>
+            <li><strong>Response-based flags</strong> so the next step changed depending on how a customer replied.</li>
+            <li><strong>A lost-lead pipeline</strong> so prospects who went quiet were tracked instead of dropped.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Takeaways</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Check against more than one source.</strong> Checking every record against both the old system and billing gave two independent confirmations before a record was trusted.</li>
+            <li><strong>Errors cluster.</strong> Finding the two most common error types made validation faster and more reliable.</li>
+            <li><strong>Automate the follow-up, not just the data.</strong> Rules-based outreach removed manual steps and kept leads from slipping through.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="projects.html">Case studies</a> · <a href="index.html">Home</a></footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
