@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Automating Customer Outreach | Evan Pearlman</title>
-  <meta name="description" content="A DMAIC case study: replacing manual customer follow-up at an insurance agency with a rules-based outreach workflow in a CRM.">
+  <meta name="description" content="A DMAIC case study: replacing manual lead tracking and follow-up at an insurance agency with an automated CRM pipeline, cutting time per non-responsive lead from 40+ minutes to 10.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -27,14 +27,24 @@
       <section class="hero">
         <p class="eyebrow">Case study · CRM · Workflow automation</p>
         <h1>Automating Customer Outreach</h1>
-        <p class="lead">Customer follow-up at an insurance agency depended on manual data entry. I designed and built a rules-based outreach workflow in the agency's CRM that schedules messages, reacts to customer responses and keeps track of leads that go quiet.</p>
+        <p class="lead">An insurance agency was tracking about 100 leads a week by hand in Excel and writing every follow-up one at a time. I built an automated outreach pipeline in the agency's CRM that cut the time per non-responsive lead from 40+ minutes to about 10.</p>
         <p class="muted">Farmers Insurance – Ruhlow Agency · 2026 · <a href="projects.html">← All case studies</a></p>
       </section>
+
+      <aside class="callout" aria-label="About the data">
+        <p><strong>A note on confidentiality.</strong> The agency's CRM, templates and customer data are confidential. The diagram and chart on this page are recreated from my own estimates.</p>
+      </aside>
+
+      <div class="highlights">
+        <div><span class="figure">100</span><span class="caption">leads and customers a week</span></div>
+        <div><span class="figure">40+ → 10</span><span class="caption">minutes per non-responsive lead</span></div>
+        <div><span class="figure">~50 hrs</span><span class="caption">a week saved at that volume (estimated)</span></div>
+      </div>
 
       <section class="row">
         <h2>Define</h2>
         <div>
-          <p>While working at the agency, I found that manual data entry was a bottleneck in how customers and prospects were followed up with. Every outreach step that depended on someone entering it by hand took staff time and could be missed.</p>
+          <p>The agency brought in about 100 new leads and customers every week. Each one was entered into an Excel spreadsheet and tracked by hand, and every lead who didn't respond needed a personalized email or text written one at a time. Manual data entry had become the bottleneck.</p>
           <p><strong>Goal:</strong> build an outreach system that sends the right message at the right time without manual entry, and makes it clear where every lead stands.</p>
         </div>
       </section>
@@ -42,21 +52,26 @@
       <section class="row">
         <h2>Measure</h2>
         <div>
-          <p>I looked at which outreach steps relied on manual input: deciding when to send, sending follow-ups, recording how a customer responded, and keeping track of leads who stopped responding.</p>
+          <p>I estimated the time the manual process took for a lead who doesn't respond:</p>
+          <ul class="plain-list">
+            <li><strong>About 20 minutes</strong> to enter the lead into the spreadsheet with proper tracking.</li>
+            <li><strong>About 20 minutes for every follow-up</strong>, personalizing the email or text by hand.</li>
+          </ul>
+          <p>Even with a single follow-up, that's 40+ minutes per lead. At 100 leads a week, that's roughly 67 hours of work if every lead needed following up.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>Analyze</h2>
         <div>
-          <p>Each of those steps followed predictable rules (send on a business day, follow up after a set interval, act differently depending on the reply), which made them good candidates for automation. The group most likely to slip through was leads who never replied, which is why the workflow gives them their own pipeline.</p>
+          <p>Each of those steps followed predictable rules (send on a business day, follow up after a set interval, act differently depending on the reply), which made them good candidates for automation. The biggest cost was non-responsive leads: every follow-up took another 20 minutes whether or not the lead ever replied, so hours went to people who weren't engaging.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>Improve</h2>
         <div>
-          <p>I built the workflow in the agency's CRM, as a separate project from its policy management system:</p>
+          <p>I built the workflow in the agency's CRM, as a separate project from its policy management system. Adding a lead to the pipeline takes about 10 minutes, once, and from then on the outreach runs on its own:</p>
           <ul class="plain-list">
             <li><strong>Scheduled sends.</strong> Each message has set send and follow-up dates, and nothing goes out on weekends or holidays.</li>
             <li><strong>Response-based flags.</strong> A customer's reply sets a flag that decides the next step.</li>
@@ -72,7 +87,11 @@
               </li>
               <li><strong>Still no response</strong>: moved to the lost-lead pipeline so the lead stays tracked</li>
             </ol>
-            <figcaption>Simplified recreation of the workflow. The agency's CRM, templates and customer data are confidential and not shown.</figcaption>
+            <figcaption>Simplified recreation of the workflow.</figcaption>
+          </figure>
+          <figure class="chart">
+            <img src="images/crm-outreach/farmers-outreach-time.svg" alt="Bar charts. Minutes per non-responsive lead: before, 40+ minutes (20 tracking plus 20 per follow-up); automated, 10 minutes set up once. Hours per week for 100 leads: about 67 before, about 17 automated." width="720" height="244" loading="lazy">
+            <figcaption>Time per non-responsive lead and per week, assuming one follow-up per lead. Every extra follow-up adds another 20 minutes to the manual process and nothing to the automated one.</figcaption>
           </figure>
         </div>
       </section>
@@ -80,7 +99,8 @@
       <section class="row">
         <h2>Control</h2>
         <div>
-          <p>Because the timing, flags and pipelines are rules inside the CRM, outreach runs the same way every time without relying on someone to remember it. The flags and the lost-lead pipeline also make it easy to see where each lead stands.</p>
+          <p>Because the timing, flags and pipelines are rules inside the CRM, outreach runs the same way every time without relying on someone to remember it, and the flags and lost-lead pipeline show where each lead stands.</p>
+          <p>The biggest payoff was in how leads experienced it. When a lead did respond, they had already received steady, well-timed outreach, so they knew the agency cared and was persistent. Meanwhile, the team stopped spending hours writing follow-ups for leads who weren't engaging.</p>
         </div>
       </section>
 
@@ -89,6 +109,7 @@
         <div>
           <ul class="plain-list">
             <li><strong>Automate rules, not judgment.</strong> Timing and routing followed clear rules, so the system handles them and people handle the conversations.</li>
+            <li><strong>Spend time where it pays off.</strong> Ten minutes of setup replaced 40+ minutes of manual work per non-responsive lead.</li>
             <li><strong>Design for the quiet cases.</strong> A lost-lead pipeline keeps non-responders visible instead of letting them disappear.</li>
           </ul>
         </div>
