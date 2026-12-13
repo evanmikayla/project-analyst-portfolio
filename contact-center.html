@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Reducing Call Time in Underwriting Contact Centers | Evan Pearlman</title>
+  <meta name="description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls to find a repeat-call bottleneck, with a recommendation that was adopted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Case studies</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Case study · Excel · Power BI</p>
+        <h1>Reducing Call Time in Underwriting Contact Centers</h1>
+        <p class="lead">I analyzed more than 800,000 underwriting contact-center calls to find where call time could be cut, corrected a data error that pointed at the wrong line of business, and identified a repeat-call bottleneck. My recommendation was adopted.</p>
+        <p class="muted">State Farm · Summer 2025 · <a href="projects.html">← All case studies</a></p>
+      </section>
+
+      <div class="highlights">
+        <div><span class="figure">800K+</span><span class="caption">calls analyzed</span></div>
+        <div><span class="figure">Up to $10M</span><span class="caption">estimated savings from removing the bottleneck</span></div>
+        <div><span class="figure">40+</span><span class="caption">senior leaders at the final presentation</span></div>
+      </div>
+
+      <section class="row">
+        <h2>Define</h2>
+        <div>
+          <p><strong>Question:</strong> how can we decrease call time in our underwriting contact centers?</p>
+          <p>The business also wanted to know where workflow-tracking AI could be applied for the biggest effect, so the analysis needed to point to a specific, high-volume bottleneck.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Measure</h2>
+        <div>
+          <p>I worked with more than 800,000 call records in Excel and Power BI, looking at call volume, call type and call length by contact center and line of business.</p>
+          <p><strong>Catching a data error.</strong> The first export showed business lines as the largest source of calls, even though business lines make up only about 15% of the business. That didn't add up, so I traced it back and found the dashboard export applied filtering that favored business lines. I reformatted the dashboard to export all the data before any filtering, and the corrected numbers changed the picture.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Analyze</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Personal lines had the highest call volume</strong> once the data was corrected.</li>
+            <li><strong>Specific call types repeated.</strong> In personal lines, calls about <strong>policy information validation</strong> were a frequent repeat.</li>
+            <li><strong>Root cause:</strong> validating policy information required staff to keep multiple tabs and systems open at once, which slowed calls and led to repeat contacts.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Improve</h2>
+        <div>
+          <p>I recommended applying process-tracking AI to personal lines policy-validation calls, to identify which systems were creating the bottleneck. Reducing processing time on these calls, or removing the need for repeat calls, would save call minutes at scale.</p>
+          <p>Using salary data, call-length data and cost per call, I estimated the potential savings at <strong>up to $10 million</strong>.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Control</h2>
+        <div>
+          <p>I presented the findings and recommendation to more than 40 senior leaders, the largest executive turnout for the presentations, and it was well received. The recommendation was implemented.</p>
+          <p>The corrected export, which pulls all data before filtering, also meant future analyses from that dashboard wouldn't repeat the same skew.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Takeaways</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Sanity-check the data against what you know.</strong> A line of business that's 15% of the book shouldn't drive most of the calls; that mismatch exposed the export error.</li>
+            <li><strong>Follow repeats to the root cause.</strong> Repeat calls pointed to a workflow problem (too many systems open at once), not a staffing problem.</li>
+            <li><strong>Put a dollar figure on it.</strong> Translating minutes saved into cost made the recommendation easy for leadership to act on.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="projects.html">Case studies</a> · <a href="index.html">Home</a></footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
