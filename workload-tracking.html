@@ -31,6 +31,10 @@
         <p class="muted">Old Republic BITCO Insurance Companies · 2026 · <a href="projects.html">← All case studies</a></p>
       </section>
 
+      <aside class="callout" aria-label="About this recreation">
+        <p><strong>A note on confidentiality.</strong> The original tool, tracker and data contain confidential customer and policy information. The workbook, screenshots and code on this page are a working recreation built with made-up customers and tasks, and the charts are recreated from my own estimates.</p>
+      </aside>
+
       <div class="highlights">
         <div><span class="figure">~9 hrs</span><span class="caption">a week spent updating and validating the tracker before</span></div>
         <div><span class="figure">1–2 hrs</span><span class="caption">a week after the tool</span></div>
@@ -42,6 +46,10 @@
         <div>
           <p>As an underwriting operations associate I process endorsements, policy issuances and other transactions for commercial accounts. Every task is logged in a shared Excel tracker that records whether it is open or complete.</p>
           <p>To close out a task, I had to filter the tracker by customer name or due date, wait for the filter to run, find the right row and update it by hand. The spreadsheet is very large, so each lookup was slow, and I repeated it many times a day.</p>
+          <figure class="chart">
+            <img src="images/workload-tracking/bitco-task-mix.svg" alt="Bar chart of tasks by type: endorsements 60%, quotes 25%, issuances 10%, cancellations 5%." width="720" height="284" loading="lazy">
+            <figcaption>Endorsements make up most of the work, so every task closed faster adds up quickly.</figcaption>
+          </figure>
           <p><strong>Goal:</strong> cut the time spent on tracking so more of the day goes to the processing work itself.</p>
         </div>
       </section>
@@ -51,6 +59,11 @@
         <div>
           <p>From my own working weeks: marking tasks complete took about an hour on most days, and validating the tracker took more time on top of that, adding up to <strong>about nine hours a week</strong>.</p>
           <p>With the tool, the same work takes <strong>one to two hours a week</strong>.</p>
+          <p>On a typical day I close between 25 and 60 tasks, about 44 on average. Closing one meant three filter runs of about 10 seconds each, then typing the date and changing the status by hand. That is roughly 30 seconds of waiting per task, or about 22 minutes a day, before any typing.</p>
+          <figure class="chart">
+            <img src="images/workload-tracking/bitco-wait-time.svg" alt="Two bar charts. Waiting per task: 30 seconds before, 7 seconds with the tool. Waiting per day at 44 tasks: about 22 minutes before, about 5 minutes with the tool." width="720" height="236" loading="lazy">
+            <figcaption>Filter waiting alone, before and after. The tool replaces three filter runs with one load of about 7 seconds.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -66,9 +79,6 @@
         <h2>Improve</h2>
         <div>
           <p>I built a VBA extension for my own copy of the tracker. I type a customer name and click <em>Complete</em>, and the macro finds the matching open task and marks it done without me filtering, waiting or searching. I then paste the updates into the shared tracker, so the team's records stay current and nothing about the shared file changes.</p>
-          <aside class="callout" aria-label="About this recreation">
-            <p><strong>This is a recreation.</strong> The original tool and tracker contain confidential customer and policy information, so I rebuilt it from scratch as a working sample workbook with made-up customers and tasks. The screenshots and code below come from that sample, not the original.</p>
-          </aside>
           <figure class="chart">
             <div class="compare">
               <div>
@@ -160,6 +170,10 @@ End Sub</code></pre>
         <h2>Control</h2>
         <div>
           <p>The tool is used by me only. The shared tracker is too large to carry the macro reliably, and the company is rolling out new systems, so the team preferred that I keep it as a personal tool rather than change the shared process mid-rollout.</p>
+          <figure class="chart">
+            <img src="images/workload-tracking/bitco-run-chart.svg" alt="Line chart of weekly hours on the tracker by month in 2026: about 9 hours in August and September, dropping to 1 to 2 hours from October, when the tool was introduced, through December." width="720" height="330" loading="lazy">
+            <figcaption>A run chart shows the gain has held: weekly tracking time dropped as soon as the tool went in and has stayed at one to two hours.</figcaption>
+          </figure>
           <p>Keeping my working copy separate means the shared tracker stays the single source of truth, and the tool can be retired or adapted once the new systems are in place.</p>
         </div>
       </section>
