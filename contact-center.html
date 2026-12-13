@@ -31,6 +31,10 @@
         <p class="muted">State Farm · Summer 2025 · <a href="projects.html">← All case studies</a></p>
       </section>
 
+      <aside class="callout" aria-label="About the data">
+        <p><strong>A note on confidentiality.</strong> State Farm's contact-center data is confidential, so the chart below is recreated from my own figures and some call topics are not named.</p>
+      </aside>
+
       <div class="highlights">
         <div><span class="figure">800K+</span><span class="caption">calls analyzed</span></div>
         <div><span class="figure">Up to $10M</span><span class="caption">estimated savings from removing the bottleneck</span></div>
@@ -57,10 +61,15 @@
         <h2>Analyze</h2>
         <div>
           <ul class="plain-list">
-            <li><strong>Personal lines had the highest call volume</strong> once the data was corrected.</li>
-            <li><strong>Specific call types repeated.</strong> In personal lines, calls about <strong>policy information validation</strong> were a frequent repeat.</li>
+            <li><strong>Personal lines had the highest call volume</strong> once the data was corrected, at about 85% of contacts.</li>
+            <li><strong>Specific call types repeated.</strong> In personal lines, calls about <strong>policy information validation</strong> were the single largest group: about 200,000 of the 800,000 calls. About a quarter of personal-lines calls were repeats.</li>
             <li><strong>Root cause:</strong> validating policy information required staff to keep multiple tabs and systems open at once, which slowed calls and led to repeat contacts.</li>
           </ul>
+          <p>An average call lasted about two minutes, but around 10% ran as long as ten, so removing repeat validation calls frees up meaningful time at this volume.</p>
+          <figure class="chart">
+            <img src="images/contact-center/sf-call-mix.svg" alt="Bar chart of 800,000 calls by group: personal lines other 480K (60%), personal lines policy info validation 200K (25%, highlighted), business lines 120K (15%)." width="720" height="244" loading="lazy">
+            <figcaption>Policy information validation in personal lines was a quarter of all calls on its own, which made it the clearest target.</figcaption>
+          </figure>
         </div>
       </section>
 
