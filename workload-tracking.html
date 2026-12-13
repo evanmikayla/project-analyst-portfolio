@@ -67,7 +67,7 @@
         <div>
           <p>I built a VBA extension for my own copy of the tracker. I type a customer name and click <em>Complete</em>, and the macro finds the matching open task and marks it done without me filtering, waiting or searching. I then paste the updates into the shared tracker, so the team's records stay current and nothing about the shared file changes.</p>
           <aside class="callout" aria-label="About this recreation">
-            <p><strong>This is a recreation.</strong> The original tool and tracker contain confidential customer and policy information, so the code and examples below were rebuilt from scratch with made-up sheet names, columns and data to show how the tool works.</p>
+            <p><strong>This is a recreation.</strong> The original tool and tracker contain confidential customer and policy information, so I rebuilt it from scratch as a working sample workbook with made-up customers and tasks. The screenshots and code below come from that sample, not the original.</p>
           </aside>
           <figure class="chart">
             <div class="compare">
@@ -87,68 +87,71 @@
                   <li>Type the customer name</li>
                   <li>Click <em>Complete</em></li>
                 </ol>
-                <p class="compare-note">The macro finds the open task, marks it complete and records the date, with no filtering.</p>
+                <p class="compare-note">The macro finds the open tasks, marks them complete and records the date, with no filtering.</p>
               </div>
             </div>
             <figcaption>The steps to close one task, before and after the tool.</figcaption>
           </figure>
           <figure class="chart">
-<pre class="code"><code>' Recreated example: sheet names, columns and data are illustrative.
-' Tracker layout (sheet "Tasks"):
+            <img src="images/workload-tracking/tracker-before.png" alt="Sample Excel task tracker with Acme Builders typed in the Customer name box next to a Complete button. Acme Builders has two open tasks, an endorsement and an issuance, and one renewal already complete." width="870" height="506" loading="lazy">
+            <figcaption>Before: type the customer name in the sample tracker.</figcaption>
+          </figure>
+          <figure class="chart">
+            <img src="images/workload-tracking/tracker-after.png" alt="The same tracker after clicking Complete. Both open Acme Builders tasks now show Complete with today's date, the input box is cleared, and a message reads 2 task(s) marked complete for Acme Builders." width="870" height="506" loading="lazy">
+            <figcaption>After one click: both open Acme Builders tasks are marked complete and dated, and the already-completed renewal is left alone.</figcaption>
+          </figure>
+          <figure class="chart">
+<pre class="code"><code>' Sample recreation for a portfolio: the layout and data are made up.
+' Sheet "Tasks": inputs in B3 (CustomerInput) and B4 (TaskTypeInput),
+' a Complete button, and a task table from row 7:
 '   A Customer | B Task type | C Due date | D Status | E Completed on
 Option Explicit
 
-Private Const TASK_SHEET As String = "Tasks"
+Private Const FIRST_ROW As Long = 7
 Private Const COL_CUSTOMER As Long = 1
 Private Const COL_TYPE As Long = 2
-Private Const COL_DUE As Long = 3
 Private Const COL_STATUS As Long = 4
 Private Const COL_DONE As Long = 5
 
 Public Sub MarkComplete()
     Dim ws As Worksheet, data As Variant
-    Dim customer As String, lastRow As Long, r As Long
-    Dim matches As Collection, item As Variant, summary As String
+    Dim customer As String, taskType As String
+    Dim lastRow As Long, r As Long, hits As Long
 
-    customer = Trim$(InputBox("Customer name:", "Mark task complete"))
-    If customer = "" Then Exit Sub
-
-    Set ws = ThisWorkbook.Worksheets(TASK_SHEET)
-    lastRow = ws.Cells(ws.Rows.Count, COL_CUSTOMER).End(xlUp).Row
-    If lastRow &lt; 2 Then Exit Sub
-
-    ' Read the whole table into memory once instead of filtering the sheet
-    data = ws.Range(ws.Cells(2, 1), ws.Cells(lastRow, COL_DONE)).Value
-
-    Set matches = New Collection
-    For r = 1 To UBound(data, 1)
-        If StrComp(Trim$(data(r, COL_CUSTOMER)), customer, vbTextCompare) = 0 _
-           And data(r, COL_STATUS) = "Open" Then
-            matches.Add r + 1                      ' worksheet row number
-            summary = summary &amp; vbCrLf &amp; "  " &amp; data(r, COL_TYPE) _
-                      &amp; " (due " &amp; Format$(data(r, COL_DUE), "m/d/yyyy") &amp; ")"
-        End If
-    Next r
-
-    If matches.Count = 0 Then
-        MsgBox "No open tasks found for " &amp; customer &amp; ".", vbExclamation
+    Set ws = ThisWorkbook.Worksheets("Tasks")
+    customer = Trim$(ws.Range("CustomerInput").Value)
+    taskType = Trim$(ws.Range("TaskTypeInput").Value)   ' optional
+    If customer = "" Then
+        ws.Range("StatusMessage").Value = "Type a customer name first."
         Exit Sub
     End If
 
-    ' Confirm before changing anything when a customer has several open tasks
-    If matches.Count &gt; 1 Then
-        If MsgBox(matches.Count &amp; " open tasks for " &amp; customer &amp; ":" &amp; summary _
-                  &amp; vbCrLf &amp; vbCrLf &amp; "Mark all complete?", vbYesNo + vbQuestion) = vbNo Then Exit Sub
+    lastRow = ws.Cells(ws.Rows.Count, COL_CUSTOMER).End(xlUp).Row
+    If lastRow &lt; FIRST_ROW Then Exit Sub
+
+    ' Read the whole table into memory once instead of filtering the sheet
+    data = ws.Range(ws.Cells(FIRST_ROW, 1), ws.Cells(lastRow, COL_DONE)).Value
+
+    For r = 1 To UBound(data, 1)
+        If StrComp(Trim$(data(r, COL_CUSTOMER)), customer, vbTextCompare) = 0 _
+           And data(r, COL_STATUS) = "Open" _
+           And (taskType = "" Or StrComp(data(r, COL_TYPE), taskType, vbTextCompare) = 0) Then
+            ' Write back only the rows that change
+            ws.Cells(FIRST_ROW + r - 1, COL_STATUS).Value = "Complete"
+            ws.Cells(FIRST_ROW + r - 1, COL_DONE).Value = Date
+            hits = hits + 1
+        End If
+    Next r
+
+    If hits = 0 Then
+        ws.Range("StatusMessage").Value = "No open tasks found for " &amp; customer &amp; "."
+    Else
+        ws.Range("StatusMessage").Value = hits &amp; " task(s) marked complete for " &amp; customer &amp; "."
+        ws.Range("CustomerInput").ClearContents
+        ws.Range("TaskTypeInput").ClearContents
     End If
-
-    For Each item In matches
-        ws.Cells(item, COL_STATUS).Value = "Complete"
-        ws.Cells(item, COL_DONE).Value = Date
-    Next item
-
-    MsgBox matches.Count &amp; " task(s) marked complete for " &amp; customer &amp; ".", vbInformation
 End Sub</code></pre>
-            <figcaption>The core of the recreated macro. Reading the table into memory once is what removes the slow filter step; only the matching rows are written back.</figcaption>
+            <figcaption>The macro behind the Complete button. Reading the table into memory once is what removes the slow filter step; only the rows that change are written back.</figcaption>
           </figure>
         </div>
       </section>
