@@ -53,6 +53,7 @@ h1 { font: 600 clamp(2.3rem, 6vw, 3.1rem)/1.1 var(--serif); letter-spacing: -.01
 .highlights { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .highlights div { padding: 22px 20px 22px 0; display: flex; flex-direction: column; gap: 2px; }
 .highlights div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.highlights.two { grid-template-columns: repeat(2, 1fr); }
 .figure { font: 600 1.8rem/1.2 var(--serif); color: var(--text); font-variant-numeric: tabular-nums; }
 .caption { font-size: .88rem; color: var(--muted); line-height: 1.4; }
 
@@ -93,10 +94,12 @@ h3 { font-size: 1.02rem; font-weight: 600; margin: 0; color: var(--text); }
 .status { font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .status.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .soon { margin-top: auto !important; padding-top: 8px; font-size: .85rem !important; color: var(--muted) !important; font-style: italic; }
+.cards-stack { grid-template-columns: 1fr; gap: 14px; padding: 4px 0 16px; }
 .card-date { margin: -4px 0 0 !important; font-size: .82rem !important; color: var(--muted) !important; font-variant-numeric: tabular-nums; }
 
 /* Project write-ups */
 .chart { margin: 18px 0 24px; }
+.chart picture { display: block; }
 .chart img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 .chart figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); line-height: 1.5; }
 .plain-list { margin: 0; padding-left: 18px; color: var(--text-2); }
@@ -126,8 +129,12 @@ h3 { font-size: 1.02rem; font-weight: 600; margin: 0; color: var(--text); }
 .flow > li + li { margin-top: 26px; }
 .flow > li + li::before { content: "↓"; position: absolute; top: -24px; left: 22px; color: var(--accent); font-weight: 600; }
 .flow strong { color: var(--text); }
-.flow .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: none; border: 0; padding: 0; }
-.flow .branch > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+/* Branch: two paths fork from the step above; each path keeps its own arrows */
+.flow .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; background: none; border: 0; padding: 0; }
+.flow > li.branch::before { content: none; }
+.flow .step { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.flow .step + .step { margin-top: 26px; }
+.flow .step::before { content: "↓"; position: absolute; top: -24px; left: 22px; color: var(--accent); font-weight: 600; }
 code { font: .86em ui-monospace, "SFMono-Regular", Consolas, monospace; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 1px 5px; border-radius: 4px; }
 pre.code { margin: 0; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; line-height: 1.55; }
 pre.code code { background: none; padding: 0; font-size: .84rem; color: var(--text-2); }
@@ -142,7 +149,14 @@ footer { padding-top: 28px; color: var(--muted); font-size: .85rem; }
 @media (max-width: 680px) {
   .row { grid-template-columns: 1fr; gap: 14px; padding: 32px 0; }
   .skills, .cards, .compare, .flow .branch { grid-template-columns: 1fr; }
-  .highlights { grid-template-columns: 1fr; }
+  .highlights, .highlights.two { grid-template-columns: 1fr; }
+  /* Stacked branch: one arrow in, each path in its own dashed group, "or" between them */
+  .flow .branch { gap: 0; }
+  .flow > li.branch::before { content: "↓"; }
+  .flow .path { position: relative; border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 10px; padding: 10px; }
+  .flow .path > .step:first-child::before { content: none; }
+  .flow .path + .path { margin-top: 28px; }
+  .flow .path + .path::before { content: "or"; position: absolute; top: -25px; left: 0; right: 0; text-align: center; font-size: .85rem; color: var(--muted); }
   .highlights div, .highlights div + div { padding: 16px 0; border-left: 0; }
   .highlights div + div { border-top: 1px solid var(--line); }
   .hero { padding: 44px 0 32px; }

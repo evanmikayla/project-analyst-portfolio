@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Reducing Call Time in Underwriting Contact Centers | Evan Pearlman</title>
-  <meta name="description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls to find a repeat-call bottleneck, with a recommendation that was adopted.">
+  <title>Finding a Repeat-Call Bottleneck in 800,000 Calls | Evan Pearlman</title>
+  <meta name="description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Finding a Repeat-Call Bottleneck in 800,000 Calls | Evan Pearlman">
+  <meta property="og:description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
+  <meta property="og:url" content="https://evanmikayla.github.io/project-analyst-portfolio/contact-center.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Finding a Repeat-Call Bottleneck in 800,000 Calls | Evan Pearlman">
+  <meta name="twitter:description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -26,7 +33,7 @@
     <main>
       <section class="hero">
         <p class="eyebrow">Case study · Excel · Power BI</p>
-        <h1>Reducing Call Time in Underwriting Contact Centers</h1>
+        <h1>Finding a Repeat-Call Bottleneck in 800,000 Calls</h1>
         <p class="lead">I analyzed more than 800,000 underwriting contact-center calls to find where call time could be cut, corrected a data error that pointed at the wrong line of business, and identified a repeat-call bottleneck. My recommendation was adopted.</p>
         <p class="muted">State Farm · Summer 2025 · <a href="projects.html">← All case studies</a></p>
       </section>
@@ -37,7 +44,7 @@
 
       <div class="highlights">
         <div><span class="figure">800K+</span><span class="caption">calls analyzed</span></div>
-        <div><span class="figure">Up to $10M</span><span class="caption">estimated savings from removing the bottleneck</span></div>
+        <div><span class="figure">1 in 4 calls</span><span class="caption">came from one call reason</span></div>
         <div><span class="figure">~100K</span><span class="caption">repeat calls from one call type</span></div>
       </div>
 
@@ -75,12 +82,12 @@
           </ul>
           <p>An average call lasted about two minutes, but around 10% ran much longer, so removing slow lookups and repeat validation calls frees up meaningful time at this volume.</p>
           <figure class="chart">
-            <img src="images/contact-center/sf-call-reasons.svg?v=3" alt="Pareto chart of personal-lines call reasons as a share of all 800,000 calls: policy info validation 25% (highlighted), then illustrative stand-in reasons from 15% down to 3%, with a cumulative line reaching 85%." width="720" height="400" loading="lazy">
-            <figcaption>A Pareto chart: policy information validation in personal lines was a quarter of all calls on its own, far ahead of any other reason, which made it the clearest target.</figcaption>
+            <a href="images/contact-center/sf-call-reasons.svg?v=3" target="_blank" rel="noopener"><img src="images/contact-center/sf-call-reasons.svg?v=3" alt="Pareto chart of personal-lines call reasons as a share of all 800,000 calls: policy info validation 25% (highlighted), then illustrative stand-in reasons from 15% down to 3%, with a cumulative line reaching 85%." width="720" height="400" loading="lazy"></a>
+            <figcaption>A Pareto chart: policy information validation in personal lines was a quarter of all calls on its own, far ahead of any other reason, which made it the clearest target. Select the chart to open it full size.</figcaption>
           </figure>
           <figure class="chart">
-            <img src="images/contact-center/sf-validation-repeats.svg?v=1" alt="Bar split into two halves: about 100,000 policy-info-validation calls answered on the call and about 100,000 that led to a repeat call." width="720" height="200" loading="lazy">
-            <figcaption>About half of the validation calls led to a repeat call.</figcaption>
+            <a href="images/contact-center/sf-validation-repeats.svg?v=1" target="_blank" rel="noopener"><img src="images/contact-center/sf-validation-repeats.svg?v=1" alt="Bar split into two halves: about 100,000 policy-info-validation calls answered on the call and about 100,000 that led to a repeat call." width="720" height="200" loading="lazy"></a>
+            <figcaption>About half of the validation calls led to a repeat call. Select the chart to open it full size.</figcaption>
           </figure>
         </div>
       </section>
@@ -94,14 +101,14 @@
             <figcaption>The proposed process. Faster access to information should mean more questions answered on the first call, and fewer tickets and repeat calls. Select the map to open it full size.</figcaption>
           </figure>
           <p>Reducing processing time on these calls, or removing the need for repeat calls, would save call minutes at scale.</p>
-          <p>Using salary data, call-length data and cost per call, I estimated the potential savings at <strong>up to $10 million</strong>.</p>
+          <p>At the average call length of about two minutes, those repeat calls represent roughly 3,300 hours of talk time, before counting underwriter follow-up and ticket handling.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>Control</h2>
         <div>
-          <p>I presented the findings and recommendation to more than 40 senior leaders, the largest executive turnout for the presentations, and it was well received. The recommendation was implemented.</p>
+          <p>I presented the findings and recommendation to more than 40 senior leaders. The recommendation was adopted: workflow-tracking AI was deployed on personal-lines request-for-information calls, with an automated phone system asking callers the category of their call before transferring them. The aim was to evaluate the systems behind those calls, streamline operations and avoid repeat calls.</p>
           <p>The corrected export, which pulls all data before filtering, also meant future analyses from that dashboard wouldn't repeat the same skew.</p>
         </div>
       </section>
@@ -112,8 +119,15 @@
           <ul class="plain-list">
             <li><strong>Sanity-check the data against what you know.</strong> A line of business that's 15% of the book shouldn't drive most of the calls; that mismatch exposed the export error.</li>
             <li><strong>Go and watch the work.</strong> Observing calls showed why the numbers looked the way they did: three systems per call and slow underwriter tickets, a workflow problem rather than a staffing problem.</li>
-            <li><strong>Put a dollar figure on it.</strong> Translating minutes saved into cost made the recommendation easy for leadership to act on.</li>
+            <li><strong>Size the problem.</strong> Showing how many calls came from one fixable cause gave leadership a clear place to start.</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Next case study</h2>
+        <div>
+          <p><a class="more" href="crm-outreach.html">Automating Customer Outreach →</a></p>
         </div>
       </section>
     </main>

@@ -6,7 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Automating Customer Outreach | Evan Pearlman</title>
-  <meta name="description" content="A DMAIC case study: replacing manual lead tracking and follow-up at an insurance agency with an automated CRM pipeline, cutting time per non-responsive lead from 40+ minutes to 10.">
+  <meta name="description" content="A DMAIC case study: mapping an insurance agency's lead follow-up and automating the rule-based steps in its CRM, cutting estimated handling time per non-responsive lead from 40+ minutes to about 10.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automating Customer Outreach | Evan Pearlman">
+  <meta property="og:description" content="A DMAIC case study: mapping an insurance agency's lead follow-up and automating the rule-based steps in its CRM, cutting estimated handling time per non-responsive lead from 40+ minutes to about 10.">
+  <meta property="og:url" content="https://evanmikayla.github.io/project-analyst-portfolio/crm-outreach.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Automating Customer Outreach | Evan Pearlman">
+  <meta name="twitter:description" content="A DMAIC case study: mapping an insurance agency's lead follow-up and automating the rule-based steps in its CRM, cutting estimated handling time per non-responsive lead from 40+ minutes to about 10.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -27,18 +34,17 @@
       <section class="hero">
         <p class="eyebrow">Case study · CRM · Workflow automation</p>
         <h1>Automating Customer Outreach</h1>
-        <p class="lead">An insurance agency was tracking about 100 leads a week by hand in Excel and writing every follow-up one at a time. I built an automated outreach pipeline in the agency's CRM that cut the time per non-responsive lead from 40+ minutes to about 10.</p>
+        <p class="lead">A local insurance agency tracked about 100 leads a week in Excel and wrote each follow-up by hand. I mapped the process, identified the rule-based steps and automated them in the agency's CRM, cutting estimated handling time per non-responsive lead from 40+ minutes to about 10.</p>
         <p class="muted">Farmers Insurance – Ruhlow Agency · 2026 · <a href="projects.html">← All case studies</a></p>
       </section>
 
       <aside class="callout" aria-label="About the data">
-        <p><strong>Please note:</strong> this is a replica of the original project, rebuilt to avoid sharing confidential information.</p>
+        <p><strong>Please note:</strong> Workflow simplified and figures approximate to protect confidential information.</p>
       </aside>
 
-      <div class="highlights">
-        <div><span class="figure">100</span><span class="caption">leads and customers a week</span></div>
+      <div class="highlights two">
         <div><span class="figure">40+ → 10</span><span class="caption">minutes per non-responsive lead</span></div>
-        <div><span class="figure">~50 hrs</span><span class="caption">a week saved at that volume (estimated)</span></div>
+        <div><span class="figure">~17–50 hrs</span><span class="caption">estimated weekly time saved, depending on response rate</span></div>
       </div>
 
       <section class="row">
@@ -71,7 +77,7 @@
       <section class="row">
         <h2>Improve</h2>
         <div>
-          <p>I built the workflow in the agency's CRM, as a separate project from its policy management system. Adding a lead to the pipeline takes about 10 minutes, once, and from then on the outreach runs on its own:</p>
+          <p>I built the workflow in the agency's Salesforce-based CRM, as a separate project from its policy management system. Adding a lead to the pipeline takes about 10 minutes, once, and from then on the outreach runs on its own:</p>
           <ul class="plain-list">
             <li><strong>Scheduled sends.</strong> Each message has set send and follow-up dates, and nothing goes out on weekends or holidays.</li>
             <li><strong>Response-based flags.</strong> A customer's reply sets a flag that decides the next step.</li>
@@ -82,15 +88,23 @@
               <li><strong>Lead or customer added</strong> to the CRM</li>
               <li><strong>Message scheduled</strong> for a set send date, business days only, holidays skipped</li>
               <li class="branch">
-                <div><strong>Customer replies</strong><br>Flagged by response, routed to the next step</div>
-                <div><strong>No reply</strong><br>Follow-up sent on its scheduled date</div>
+                <div class="path" role="group" aria-label="If the customer replies">
+                  <div class="step"><strong>Customer replies</strong><br>Flagged by response, routed to the next step</div>
+                </div>
+                <div class="path" role="group" aria-label="If there is no reply">
+                  <div class="step"><strong>No reply</strong><br>Follow-up sent on its scheduled date</div>
+                  <div class="step"><strong>Still no response</strong>: moved to the lost-lead pipeline so the lead stays tracked</div>
+                </div>
               </li>
-              <li><strong>Still no response</strong>: moved to the lost-lead pipeline so the lead stays tracked</li>
             </ol>
-            <figcaption>Simplified recreation of the workflow.</figcaption>
+            <figcaption>Simplified recreation of the workflow. After a message is scheduled, the lead follows one of two paths depending on whether they reply.</figcaption>
           </figure>
+          <p>At 100 leads a week, the estimated saving ranges from about 17 hours if every lead responds without a follow-up to about 50 hours if every lead needs one.</p>
           <figure class="chart">
-            <img src="images/crm-outreach/farmers-outreach-time.svg?v=3" alt="Bar charts. Minutes per non-responsive lead: before, 40+ minutes (20 tracking plus 20 per follow-up); automated, 10 minutes set up once. Hours per week for 100 leads: about 67 before, about 17 automated." width="720" height="244" loading="lazy">
+            <picture>
+              <source media="(max-width: 600px)" srcset="images/crm-outreach/farmers-outreach-time-narrow.svg?v=1" width="360" height="344">
+              <img src="images/crm-outreach/farmers-outreach-time.svg?v=4" alt="Bar charts. Minutes per non-responsive lead: before, 40+ minutes (20 tracking plus 20 per follow-up); automated, 10 minutes set up once. Hours per week for 100 leads with one follow-up each: about 67 before, about 17 automated." width="720" height="200" loading="lazy">
+            </picture>
             <figcaption>Time per non-responsive lead and per week, assuming one follow-up per lead. Every extra follow-up adds another 20 minutes to the manual process and nothing to the automated one.</figcaption>
           </figure>
         </div>
@@ -100,7 +114,8 @@
         <h2>Control</h2>
         <div>
           <p>Because the timing, flags and pipelines are rules inside the CRM, outreach runs the same way every time without relying on someone to remember it, and the flags and lost-lead pipeline show where each lead stands.</p>
-          <p>The biggest payoff was in how leads experienced it. When a lead did respond, they had already received steady, well-timed outreach, so they knew the agency cared and was persistent. Meanwhile, the team stopped spending hours writing follow-ups for leads who weren't engaging.</p>
+          <p>I set up and launched the automation end to end, then handed it to the agency's customer service representative to run. The percentage of leads responding to each automation was monitored to see what worked well and what didn't.</p>
+          <p>The team no longer had to write each scheduled follow-up by hand, which left more time for leads who were engaging.</p>
         </div>
       </section>
 
@@ -112,6 +127,13 @@
             <li><strong>Spend time where it pays off.</strong> Ten minutes of setup replaced 40+ minutes of manual work per non-responsive lead.</li>
             <li><strong>Design for the quiet cases.</strong> A lost-lead pipeline keeps non-responders visible instead of letting them disappear.</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Next case study</h2>
+        <div>
+          <p><a class="more" href="workload-tracking.html">Automating Underwriting Workload Tracking →</a></p>
         </div>
       </section>
     </main>
