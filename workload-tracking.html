@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Automating Underwriting Workload Tracking | Evan Pearlman</title>
-  <meta name="description" content="A DMAIC case study: an Excel VBA tool that cut weekly task-tracking time from about 10 hours to under one.">
+  <title>Cutting Task Tracking from Nine Hours a Week to Two | Evan Pearlman</title>
+  <meta name="description" content="Closing out tasks in a large shared spreadsheet was taking about nine hours of my week. I built an Excel tool that reduced it to one to two.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Automating Underwriting Workload Tracking | Evan Pearlman">
-  <meta property="og:description" content="A DMAIC case study: an Excel VBA tool that cut weekly task-tracking time from about 10 hours to under one.">
+  <meta property="og:title" content="Cutting Task Tracking from Nine Hours a Week to Two | Evan Pearlman">
+  <meta property="og:description" content="Closing out tasks in a large shared spreadsheet was taking about nine hours of my week. I built an Excel tool that reduced it to one to two.">
   <meta property="og:url" content="https://evanmikayla.github.io/project-analyst-portfolio/workload-tracking.html">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Automating Underwriting Workload Tracking | Evan Pearlman">
-  <meta name="twitter:description" content="A DMAIC case study: an Excel VBA tool that cut weekly task-tracking time from about 10 hours to under one.">
+  <meta name="twitter:title" content="Cutting Task Tracking from Nine Hours a Week to Two | Evan Pearlman">
+  <meta name="twitter:description" content="Closing out tasks in a large shared spreadsheet was taking about nine hours of my week. I built an Excel tool that reduced it to one to two.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -33,94 +33,85 @@
     <main>
       <section class="hero">
         <p class="eyebrow">Case study · Excel · VBA</p>
-        <h1>Automating Underwriting Workload Tracking</h1>
-        <p class="lead">Marking tasks complete in a very large shared tracking spreadsheet was taking about 10 hours of my week. A small VBA tool brought that down to under one.</p>
+        <h1>Cutting Task Tracking from Nine Hours a Week to Two</h1>
+        <p class="lead">Closing out tasks in a large shared spreadsheet was taking about nine hours of my week. I built an Excel tool that reduced it to one to two.</p>
         <p class="muted">Old Republic BITCO Insurance Companies · 2026 · <a href="projects.html">← All case studies</a></p>
       </section>
 
       <aside class="callout" aria-label="About this recreation">
-        <p><strong>Please note:</strong> this is a replica of the original project, rebuilt to avoid sharing confidential information. All company names, tasks and dates in the sample tracker are fake.</p>
+        <p><strong>Please note:</strong> This is a simplified recreation. All companies, tasks and dates in the sample tracker are fictional, and time figures are my own estimates.</p>
       </aside>
 
       <div class="highlights">
-        <div><span class="figure">~10 hrs</span><span class="caption">a week spent closing tasks in the shared tracker before</span></div>
-        <div><span class="figure">&lt;1 hr</span><span class="caption">a week with the tool, including the weekly copy to the shared tracker</span></div>
-        <div><span class="figure">90%+</span><span class="caption">less time on routine tracking</span></div>
+        <div><span class="figure">~9 → 1–2 hrs</span><span class="caption">my weekly tracking time</span></div>
+        <div><span class="figure">7+ hrs</span><span class="caption">returned to processing work each week</span></div>
+        <div><span class="figure">~44</span><span class="caption">tasks closed on an average day</span></div>
       </div>
 
       <section class="row">
         <h2>Define</h2>
         <div>
-          <p>As an underwriting operations associate I process endorsements, policy issuances and other transactions for commercial accounts. Every task is logged in a shared Excel tracker that records whether it is open or complete.</p>
-          <p>To close out a task, I had to filter the tracker by customer name or due date, wait for the filter to run, find the right row and update it by hand. The spreadsheet is very large, so each lookup was slow, and I repeated it many times a day.</p>
+          <p>I process endorsements, quotes, policy issuances and cancellations for commercial accounts. Each task is logged in a shared Excel tracker and marked complete when the work is done.</p>
+          <p>The update itself was simple. Getting to the right row was not. The tracker is large and slow to respond, and I was repeating the same search dozens of times a day.</p>
           <figure class="chart">
             <a href="images/workload-tracking/bitco-task-mix.svg?v=3" target="_blank" rel="noopener"><img src="images/workload-tracking/bitco-task-mix.svg?v=3" alt="Bar chart of tasks by type: endorsements 60%, quotes 25%, issuances 10%, cancellations 5%." width="720" height="284" loading="lazy"></a>
-            <figcaption>Endorsements make up most of the work, so every task closed faster adds up quickly. Select the chart to open it full size.</figcaption>
+            <figcaption>Endorsements make up about 60% of my tasks.</figcaption>
           </figure>
-          <p><strong>Goal:</strong> cut the time spent on tracking so more of the day goes to the processing work itself.</p>
+          <p><strong>Goal:</strong> spend less time updating the tracker and more time processing policies.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>Measure</h2>
         <div>
-          <p>On a typical day I close between 25 and 60 tasks, about 44 on average. Closing one meant three filter runs of about 30 seconds each, then about 20 seconds to mark it complete and note the date because of load times, and then about a minute while the tracker reloaded after resetting itself. That is roughly 170 seconds per task, or about 125 minutes a day at 44 tasks: <strong>about 10 hours a week</strong>.</p>
-          <figure class="chart">
-            <picture>
-              <source media="(max-width: 600px)" srcset="images/workload-tracking/bitco-wait-time-narrow.svg?v=3" width="360" height="350">
-              <img src="images/workload-tracking/bitco-wait-time.svg?v=5" alt="Two bar charts. Time per task: 170 seconds before (90 seconds of filters, 20 seconds to mark complete and note the date, 60 seconds for the tracker to reload after it resets), 7 seconds with the tool. Time per day at 44 tasks: about 125 minutes before, about 5 minutes with the tool." width="720" height="216" loading="lazy">
-            </picture>
-            <figcaption>Time to close one task, before and after. With the tool, closing a task takes one load of about 7 seconds, with no reload.</figcaption>
-          </figure>
-          <p>With the tool, closing a task takes one load of about 7 seconds, or about 5 minutes a day. There is no reset or reload, because I'm the only one in my file. Once a week I run my three filters on the shared tracker and paste my updates across, which takes at most 10 minutes. That brings tracking to <strong>under an hour a week</strong>.</p>
+          <p>I close 25 to 60 tasks a day, about 44 on average. Each update meant filtering the tracker, finding the task, entering the date and status, and waiting for the file to refresh, which could take two to four minutes.</p>
+          <p>Together with validating the tracker, I estimate this took about nine hours a week.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>Analyze</h2>
         <div>
-          <p>The time wasn't going into decisions. It was going into finding the right row. The root cause was <strong>manual filtering on a very large spreadsheet</strong>: every update needed three filter runs, a wait while Excel recalculated, a visual search for the record and a reset after each change. The reset and reload happen because five or more people are usually in the shared file at the same time.</p>
-          <p>Because the same steps repeated for every task, the problem was a good fit for automation rather than a change to the tracker itself.</p>
+          <p>I broke the update into steps and found that very little of the time went to the update itself. Most of it went to searching and waiting.</p>
+          <p>The root cause was the lookup method: each search made Excel filter a very large sheet. The steps were also identical every time and required no judgment, which made them a strong fit for automation.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>Improve</h2>
         <div>
-          <p>I built a VBA extension for my own copy of the tracker. I type a customer name and click <em>Complete</em>, and the macro finds the matching open task and marks it done without me filtering, waiting or searching. Once a week I run my three filters on the shared tracker and paste my updates across, so the team's records stay current and nothing about the shared file changes.</p>
+          <p>I built a VBA tool in my own copy of the tracker. I enter a customer name, add a task type if needed, and click <em>Complete</em>. The tool finds the matching open tasks, marks them complete and records the date. I then paste the updates into the shared tracker.</p>
+          <p>The main design choice was to read the task list into memory once instead of filtering the sheet for every search.</p>
           <figure class="chart">
             <div class="compare">
               <div>
-                <h3>Before: manual</h3>
+                <h3>Before</h3>
                 <ol>
-                  <li>Filter the tracker by customer name or due date</li>
-                  <li>Wait for three filter runs of about 30 seconds each on a very large sheet</li>
-                  <li>Scan the results for the right task</li>
-                  <li>Change the status to Complete and note the date by hand (about 20 seconds with load times)</li>
-                  <li>Wait about a minute while the tracker reloads after resetting</li>
-                  <li>Clear the filter and repeat for the next task</li>
+                  <li>Filter the tracker</li>
+                  <li>Wait for it to respond</li>
+                  <li>Find the right task</li>
+                  <li>Enter the date and status</li>
+                  <li>Clear the filter and repeat</li>
                 </ol>
               </div>
               <div>
-                <h3>After: with the tool</h3>
+                <h3>After</h3>
                 <ol>
-                  <li>Type the customer name</li>
+                  <li>Enter the customer name</li>
                   <li>Click <em>Complete</em></li>
                 </ol>
-                <p class="compare-note">The macro finds the open tasks, marks them complete and records the date, with no filtering.</p>
               </div>
             </div>
-            <figcaption>The steps to close one task, before and after the tool.</figcaption>
+            <figcaption>Closing a task before and after the tool.</figcaption>
           </figure>
           <figure class="chart">
             <a href="images/workload-tracking/sample-tracker-before.png" target="_blank" rel="noopener"><img src="images/workload-tracking/sample-tracker-before.png" alt="Sample Excel task tracker with Company 1 typed in the Customer name box next to a Complete button. Company 1 has two open tasks, an endorsement and an issuance, and one quote already complete." width="870" height="506" loading="lazy"></a>
-            <figcaption>Before: type the customer name in the sample tracker. Select the screenshot to open it full size.</figcaption>
+            <figcaption>Enter a customer name in the sample tracker.</figcaption>
           </figure>
           <figure class="chart">
             <a href="images/workload-tracking/sample-tracker-after.png" target="_blank" rel="noopener"><img src="images/workload-tracking/sample-tracker-after.png" alt="The same tracker after clicking Complete. Both open Company 1 tasks now show Complete with today's date, the input box is cleared, and a message reads 2 task(s) marked complete for Company 1." width="870" height="506" loading="lazy"></a>
-            <figcaption>After one click: both open Company 1 tasks are marked complete and dated, and the already-completed quote is left alone. Select the screenshot to open it full size.</figcaption>
+            <figcaption>One click closes both open tasks for Company 1 and leaves its completed quote unchanged. Adding a task type limits the update to one kind of task.</figcaption>
           </figure>
-          <p>The optional task-type field limits the update to one kind of task, so a customer's other open items stay open.</p>
           <figure class="chart">
 <pre class="code"><code>' Sample recreation for a portfolio: the layout and data are made up,
 ' and all company names in the sample workbook are fake.
@@ -173,7 +164,7 @@ Public Sub MarkComplete()
         ws.Range("TaskTypeInput").ClearContents
     End If
 End Sub</code></pre>
-            <figcaption>The macro behind the Complete button. Reading the table into memory once is what removes the slow filter step; only the rows that change are written back.</figcaption>
+            <figcaption>The macro behind the Complete button, recreated for this portfolio.</figcaption>
           </figure>
         </div>
       </section>
@@ -181,13 +172,12 @@ End Sub</code></pre>
       <section class="row">
         <h2>Control</h2>
         <div>
-          <p>I'm the only user of this tool. The shared tracker is too large to carry the macro reliably, so I kept it as a personal tool and left the shared process unchanged.</p>
+          <p>I am the tool's only user. The shared tracker is too large to run the macro reliably, so I kept the tool in a separate copy. The team's process did not change, and the shared tracker remains the single source of truth.</p>
+          <p>After each run, a message shows how many tasks were updated, so I can spot an unexpected result right away.</p>
           <figure class="chart">
-            <a href="images/workload-tracking/bitco-run-chart.svg?v=4" target="_blank" rel="noopener"><img src="images/workload-tracking/bitco-run-chart.svg?v=4" alt="Line chart of weekly hours on the tracker by month in 2026: about 10 hours in August and September, dropping to under 1 hour from October, when the tool was introduced, through December." width="720" height="300" loading="lazy"></a>
-            <figcaption>A run chart shows the gain has held: weekly tracking time dropped as soon as the tool went in and has stayed under an hour. Select the chart to open it full size.</figcaption>
+            <a href="images/workload-tracking/bitco-run-chart.svg?v=5" target="_blank" rel="noopener"><img src="images/workload-tracking/bitco-run-chart.svg?v=5" alt="Line chart of weekly hours on the tracker by month in 2026: about 9 hours in August and September, dropping to 1 to 2 hours from October, when the tool was introduced, through December." width="720" height="330" loading="lazy"></a>
+            <figcaption>Estimated weekly tracking time fell when I introduced the tool in October and has stayed at one to two hours through December.</figcaption>
           </figure>
-          <p>To check that the macro closed the right tasks, I compare the count in its message (for example, "2 task(s) marked complete for Company 1") with the work I just finished. Every row it closes is stamped with the date, so before the weekly copy I filter my file on that week's dates and review everything it changed.</p>
-          <p>Keeping my working copy separate means the shared tracker stays the single source of truth.</p>
         </div>
       </section>
 
@@ -195,9 +185,9 @@ End Sub</code></pre>
         <h2>Takeaways</h2>
         <div>
           <ul class="plain-list">
-            <li><strong>Small fixes add up.</strong> Saving minutes on a step repeated many times a day freed up roughly nine hours a week.</li>
-            <li><strong>Find the real bottleneck.</strong> The slow part wasn't the processing work; it was the lookup around it.</li>
-            <li><strong>Fit the fix to the setting.</strong> A personal tool that leaves the shared process untouched was the lower-risk choice.</li>
+            <li><strong>Look past the obvious task.</strong> The update took seconds. The search around it took hours.</li>
+            <li><strong>Automate the repeatable steps.</strong> The tool handles the lookup so I can focus on work that needs judgment.</li>
+            <li><strong>Keep the change contained.</strong> A personal tool solved the problem without putting the team's shared file at risk.</li>
           </ul>
         </div>
       </section>
