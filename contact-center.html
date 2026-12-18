@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Finding a Repeat-Call Bottleneck in 800,000 Calls | Evan Pearlman</title>
-  <meta name="description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
+  <meta name="description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error, and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Finding a Repeat-Call Bottleneck in 800,000 Calls | Evan Pearlman">
-  <meta property="og:description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
+  <meta property="og:description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error, and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
   <meta property="og:url" content="https://evanmikayla.github.io/project-analyst-portfolio/contact-center.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Finding a Repeat-Call Bottleneck in 800,000 Calls | Evan Pearlman">
-  <meta name="twitter:description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
+  <meta name="twitter:description" content="A DMAIC case study: analyzing 800,000+ underwriting contact-center calls, correcting a data export error, and identifying a call type generating roughly 100,000 repeat calls. The recommendation was adopted.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@
       <section class="row">
         <h2>Measure</h2>
         <div>
-          <p>I worked with more than 800,000 call records in Excel and Power BI, looking at call volume, call type and call length by contact center and line of business.</p>
+          <p>I worked with more than 800,000 call records in Excel and Power BI, looking at call volume, call type, and call length by contact center and line of business.</p>
           <p><strong>Catching a data error.</strong> The first export showed business lines as the largest source of calls, even though business lines make up only about 15% of the business. That didn't add up, so I traced it back and found the dashboard export applied filtering that favored business lines. I reformatted the dashboard to export all the data before any filtering, and the corrected numbers changed the picture.</p>
           <p><strong>Watching the work.</strong> To understand what was behind the numbers, I spent about 20 hours a week, from May through August, observing contact-center employees as they handled calls. That let me map a typical policy-information-validation call step by step:</p>
           <figure class="chart">
@@ -95,9 +95,9 @@
       <section class="row">
         <h2>Improve</h2>
         <div>
-          <p>I recommended applying process-tracking AI to personal-lines policy-validation calls, to pinpoint which systems were creating the bottleneck and where the slowest steps could be sped up. One example we proposed was an <strong>automated policy summary</strong> that pulls general, billing and policy information into one view, so employees aren't searching three systems on every call.</p>
+          <p>I recommended applying process-tracking AI to personal-lines policy-validation calls, to pinpoint which systems were creating the bottleneck and where the slowest steps could be sped up. One example we proposed was an <strong>automated policy summary</strong> that pulls general, billing, and policy information into one view, so employees aren't searching three systems on every call.</p>
           <figure class="chart">
-            <a href="images/contact-center/sf-process-proposed.svg?v=1" target="_blank" rel="noopener"><img src="images/contact-center/sf-process-proposed.svg?v=1" alt="Proposed process map: after answering the call, the employee sees an automated policy summary with general info, billing and policy details in one view instead of three systems, then answers and logs the call, escalating to an underwriter only when needed." width="720" height="700" loading="lazy"></a>
+            <a href="images/contact-center/sf-process-proposed.svg?v=2" target="_blank" rel="noopener"><img src="images/contact-center/sf-process-proposed.svg?v=2" alt="Proposed process map: after answering the call, the employee sees an automated policy summary with general info, billing, and policy details in one view instead of three systems, then answers and logs the call, escalating to an underwriter only when needed." width="720" height="700" loading="lazy"></a>
             <figcaption>The proposed process. Faster access to information should mean more questions answered on the first call, and fewer tickets and repeat calls. Select the map to open it full size.</figcaption>
           </figure>
           <p>Reducing processing time on these calls, or removing the need for repeat calls, would save call minutes at scale.</p>
@@ -108,7 +108,7 @@
       <section class="row">
         <h2>Control</h2>
         <div>
-          <p>I presented the findings and recommendation to more than 40 senior leaders. The recommendation was adopted: workflow-tracking AI was deployed on personal-lines request-for-information calls, with an automated phone system asking callers the category of their call before transferring them. The aim was to evaluate the systems behind those calls, streamline operations and avoid repeat calls.</p>
+          <p>I presented the findings and recommendation to more than 40 senior leaders. The recommendation was adopted: workflow-tracking AI was deployed on personal-lines request-for-information calls, with an automated phone system asking callers the category of their call before transferring them. The aim was to evaluate the systems behind those calls, streamline operations, and avoid repeat calls.</p>
           <p>The corrected export, which pulls all data before filtering, also meant future analyses from that dashboard wouldn't repeat the same skew.</p>
         </div>
       </section>
